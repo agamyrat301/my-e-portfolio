@@ -6,6 +6,7 @@ const links = [
   { href: '#home',       label: 'Acasă' },
   { href: '#program',    label: 'Program' },
   { href: '#about',      label: 'Despre Mine' },
+  { href: '#courses',    label: 'Cursuri' },
   { href: '#resources',  label: 'Resurse' },
   { href: '#conclusion', label: 'Încheiere' },
 ];
