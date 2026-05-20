@@ -4,6 +4,41 @@ import { useState } from 'react';
 import Image from 'next/image';
 import ScrollReveal from '@/app/components/ScrollReveal';
 
+/* ── Avatar helper ──────────────────────────────────────────── */
+
+type Teacher = { image: string | null; initials?: string; name: string; color: string };
+
+function TeacherAvatar({
+  teacher,
+  size,
+  className = '',
+}: {
+  teacher: Teacher;
+  size: number;
+  className?: string;
+}) {
+  if (teacher.image) {
+    return (
+      <Image
+        src={teacher.image}
+        alt={teacher.name}
+        width={size}
+        height={size}
+        className={`w-full h-full object-cover object-top ${className}`}
+        unoptimized
+      />
+    );
+  }
+  return (
+    <div
+      className={`w-full h-full flex items-center justify-center font-bold text-white ${className}`}
+      style={{ background: `linear-gradient(135deg, ${teacher.color}cc, ${teacher.color}66)`, fontSize: size * 0.32 }}
+    >
+      {teacher.initials ?? teacher.name.slice(0, 2).toUpperCase()}
+    </div>
+  );
+}
+
 /* ── Data ───────────────────────────────────────────────────── */
 
 const teachers = [
@@ -38,7 +73,8 @@ const teachers = [
   {
     id: 'miulescu',
     name: 'Miruna-Luana Miulescu',
-    image: '/images/teachers/anisoara.jpg',
+    image: null,
+    initials: 'ML',
     role: 'Lector Universitar',
     color: '#f59e0b',
   },
@@ -187,13 +223,10 @@ export default function Courses() {
                     }}
                   >
                     <div className="w-16 h-16 rounded-full overflow-hidden bg-white/10">
-                      <Image
-                        src={teacher.image}
-                        alt={teacher.name}
-                        width={64}
-                        height={64}
-                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-110"
-                        unoptimized
+                      <TeacherAvatar
+                        teacher={teacher}
+                        size={64}
+                        className="transition-transform duration-300 group-hover:scale-110"
                       />
                     </div>
 
@@ -301,14 +334,7 @@ export default function Courses() {
                       className="w-7 h-7 rounded-full overflow-hidden flex-shrink-0"
                       style={{ outline: `1.5px solid ${teacher.color}60` }}
                     >
-                      <Image
-                        src={teacher.image}
-                        alt={teacher.name}
-                        width={28}
-                        height={28}
-                        className="w-full h-full object-cover object-top"
-                        unoptimized
-                      />
+                      <TeacherAvatar teacher={teacher} size={28} />
                     </div>
                     <div>
                       <p className="text-white/70 text-xs font-medium leading-none">
